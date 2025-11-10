@@ -1,0 +1,59 @@
+# Base variables (set these in your REST client or replace with actual values)
+# e.g. baseUrl = http://localhost:3000
+#      token = your_jwt_or_api_key
+#
+# GET all users (with optional pagination)
+GET http://localhost:5278/users
+Accept: application/json
+Authorization: Bearer secrettoken
+
+###
+
+
+# GET single user by id
+GET http://localhost:5278/users/1
+Accept: application/json
+Authorization: Bearer secrettoken
+
+###
+
+
+# POST create a new user
+POST http://localhost:5278/users
+Content-Type: application/json
+Authorization: Bearer secrettoken
+
+{
+    "names": "Sam odeb",
+    "email": "sam.doe@mail.com"
+}
+
+###
+
+
+# PUT update an existing user (replace all fields)
+PUT http://localhost:5278/users/w
+Content-Type: application/json
+
+{
+    "name": "Jane A. Doe",
+    "email": "jane.doe@example.com",
+    "role": "admin"
+}
+
+###
+
+
+# PATCH partial update (if your API supports PATCH)
+PATCH http://localhost:5278/users/1
+Content-Type: application/json
+
+{
+    "role": "moderator"
+}
+
+###
+
+
+# DELETE a user
+DELETE http://localhost:5278/users/5
